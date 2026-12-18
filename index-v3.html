@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SISTEMATH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f5f9ff;
+  --linea:#cfe6fb;
+  --tinta:#2a1b5c;
+  --suave:#5b5a86;
+  --acento:#7c3aed;
+  --marca:#ffd84d;
+  --cel:#8fd3ff;
+  --lila:#c9b0ff;
+  --ok:#5b21b6;
+  --blanco:#ffffff;
+  --radio:20px;
+  --sombra-suave:0 10px 28px rgba(42,27,92,.07);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  font:16.5px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;
+  color:var(--tinta);
+  background-color:#f9fcff;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(143,211,255,.26), transparent 38%),
+    radial-gradient(circle at 92% 10%, rgba(201,176,255,.22), transparent 36%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  line-height:1.12;
+  letter-spacing:-.02em;
+  margin:0;
+}
+
+a{color:var(--acento);transition:all .18s ease}
+
+/* Header moderno sticky con degradado celeste */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:linear-gradient(120deg, rgba(108,196,255,.94) 0%, rgba(143,211,255,.92) 52%, rgba(207,230,251,.94) 100%);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--tinta);
+  box-shadow:0 6px 20px rgba(42,27,92,.08);
+}
+.hdr-in{
+  max-width:980px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+header a{
+  display:inline-flex;
+  align-items:center;
+  color:var(--tinta);
+  text-decoration:none;
+  font:800 24px "Bricolage Grotesque",sans-serif;
+  letter-spacing:-.03em;
+}
+header span{
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--tinta);
+  background:rgba(255,255,255,.76);
+  border:1.5px solid rgba(42,27,92,.2);
+  padding:5px 12px;
+  border-radius:99px;
+}
+
+main{
+  flex:1;
+  width:100%;
+  max-width:980px;
+  margin:0 auto;
+  padding:34px 20px 72px;
+  animation:fadeUp .28s ease-out;
+}
+
+/* Hero */
+.hero{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border:2px solid var(--tinta);
+  border-radius:24px;
+  padding:30px 30px 26px;
+  box-shadow:7px 7px 0 var(--cel), var(--sombra-suave);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--ok);
+  background:var(--papel);
+  border:1.5px solid var(--linea);
+  padding:4px 12px;
+  border-radius:99px;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(34px,6vw,56px);
+  max-width:15ch;
+  margin-bottom:12px;
+}
+.hero h1 mark{
+  background:transparent;
+  color:var(--acento);
+  padding:0;
+}
+.hero > p{
+  max-width:58ch;
+  color:var(--suave);
+  margin:0 0 22px;
+  font-size:17.5px;
+}
+
+.prog-box{
+  background:var(--papel);
+  border:1.5px solid var(--linea);
+  border-radius:16px;
+  padding:14px 18px;
+  max-width:480px;
+  margin-bottom:20px;
+}
+.prog-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  font-size:14.5px;
+  margin-bottom:8px;
+}
+.prog-head strong{color:var(--tinta);font-variant-numeric:tabular-nums}
+.prog-pct{
+  font:800 14px "Bricolage Grotesque",sans-serif;
+  color:var(--acento);
+  font-variant-numeric:tabular-nums;
+}
+.prog{
+  height:11px;
+  background:var(--linea);
+  border-radius:99px;
+  overflow:hidden;
+}
+.prog div{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--acento),var(--cel),var(--marca));
+  transition:width .4s cubic-bezier(.22,1,.36,1);
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+#bus{
+  flex:1 1 260px;
+  max-width:380px;
+  padding:10px 16px 10px 40px;
+  border:2px solid var(--tinta);
+  border-radius:99px;
+  font:inherit;
+  color:var(--tinta);
+  background:var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b5a86' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 14px center;
+  transition:border-color .18s, box-shadow .18s;
+}
+#bus:focus{
+  outline:none;
+  border-color:var(--acento);
+  box-shadow:0 0 0 4px rgba(124,58,237,.15);
+}
+
+/* Capítulos */
+.cap{
+  margin-top:28px;
+  background:var(--blanco);
+  border:2px solid var(--tinta);
+  border-radius:var(--radio);
+  padding:24px 26px;
+  box-shadow:6px 6px 0 var(--cel), var(--sombra-suave);
+}
+.cap[data-c="0"]{box-shadow:6px 6px 0 var(--marca), var(--sombra-suave)}
+.cap[data-c="2"]{box-shadow:6px 6px 0 var(--lila), var(--sombra-suave)}
+
+.cap-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.cap-badge{
+  display:inline-block;
+  font:800 12px "Bricolage Grotesque",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  padding:4px 11px;
+  border-radius:99px;
+  background:var(--papel);
+  border:1.5px solid var(--tinta);
+  color:var(--tinta);
+}
+.cap[data-c="0"] .cap-badge{background:#fff8d6}
+.cap[data-c="2"] .cap-badge{background:#f3edff}
+.cap-stat{
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--suave);
+  font-variant-numeric:tabular-nums;
+}
+.cap h2{font-size:clamp(22px,3vw,28px)}
+.cap > p{margin:6px 0 18px;color:var(--suave)}
+
+/* Lista de laboratorios */
+.lista{
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.lista a{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border:1.5px solid rgba(42,27,92,.25);
+  border-radius:14px;
+  text-decoration:none;
+  color:var(--tinta);
+  background:var(--papel);
+  font-weight:700;
+  line-height:1.35;
+  transition:transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.lista a:hover,.lista a:focus-visible{
+  background:var(--marca);
+  border-color:var(--tinta);
+  transform:translateY(-2px);
+  box-shadow:3px 3px 0 var(--tinta);
+  outline:none;
+}
+.lista a .flecha{
+  color:var(--suave);
+  font-size:16px;
+  flex-shrink:0;
+  transition:transform .18s ease;
+}
+.lista a:hover .flecha{transform:translateX(3px);color:var(--tinta)}
+.pend{border-style:dashed!important;color:var(--suave)!important;pointer-events:none}
+.hecho{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--blanco);
+  background:var(--ok);
+  padding:3px 10px;
+  border-radius:99px;
+}
+
+/* Navegación migas de pan */
+.nav{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 14px;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--suave);
+  background:rgba(255,255,255,.85);
+  border:1.5px solid var(--linea);
+  padding:6px 14px;
+  border-radius:99px;
+}
+.nav a{text-decoration:none;color:var(--acento)}
+.nav a:hover{text-decoration:underline}
+
+/* Tarjeta de Laboratorio */
+.lab{
+  background:var(--blanco);
+  border:2px solid var(--tinta);
+  border-radius:24px;
+  padding:28px 30px;
+  box-shadow:8px 8px 0 var(--marca), var(--sombra-suave);
+}
+.lab h1{font-size:clamp(26px,4.5vw,38px);margin-bottom:8px}
+.lab > p{color:var(--suave);margin:0 0 22px;max-width:66ch}
+
+/* Controles */
+.ctrl{
+  display:grid;
+  grid-template-columns:minmax(160px,1fr) 2fr auto;
+  gap:14px;
+  align-items:center;
+  margin:10px 0;
+  padding:12px 16px;
+  background:var(--papel);
+  border:1.5px solid var(--linea);
+  border-radius:14px;
+}
+.ctrl label{font-weight:700;font-size:15.5px;color:var(--tinta)}
+.ctrl output{
+  min-width:56px;
+  text-align:center;
+  font-weight:700;
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+  background:var(--blanco);
+  border:1.5px solid var(--tinta);
+  border-radius:99px;
+  padding:3px 10px;
+}
+
+/* Range moderno */
+input[type=range]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:8px;
+  border-radius:99px;
+  background:var(--linea);
+  outline:none;
+  cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--acento);
+  border:2.5px solid var(--tinta);
+  box-shadow:0 2px 0 var(--tinta);
+  transition:transform .15s ease, background-color .15s ease;
+}
+input[type=range]::-webkit-slider-thumb:hover{
+  transform:scale(1.12);
+  background:var(--marca);
+}
+input[type=range]::-moz-range-thumb{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--acento);
+  border:2.5px solid var(--tinta);
+  box-shadow:0 2px 0 var(--tinta);
+  transition:transform .15s ease, background-color .15s ease;
+}
+input[type=number]{
+  width:100%;
+  padding:9px 12px;
+  font:inherit;
+  font-weight:700;
+  color:var(--tinta);
+  border:2px solid var(--tinta);
+  border-radius:10px;
+  background:var(--blanco);
+}
+input[type=number]:focus{
+  outline:none;
+  border-color:var(--acento);
+  box-shadow:0 0 0 4px rgba(124,58,237,.15);
+}
+
+/* Salida interactiva */
+.salida{
+  margin:22px 0;
+  padding:20px 22px;
+  border:1.5px solid var(--linea);
+  border-left:6px solid var(--acento);
+  border-radius:16px;
+  background:#f3f8ff;
+}
+.salida p{margin:8px 0}
+.salida p:first-child{margin-top:0}
+.salida p:last-child{margin-bottom:0}
+.salida b{font-variant-numeric:tabular-nums;color:var(--tinta)}
+
+.chip{
+  display:inline-block;
+  min-width:36px;
+  text-align:center;
+  margin:3px;
+  padding:4px 9px;
+  border:1.5px solid var(--tinta);
+  border-radius:10px;
+  background:var(--blanco);
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  box-shadow:2px 2px 0 var(--linea);
+}
+
+.fila{
+  display:grid;
+  grid-template-columns:96px 1fr 115px;
+  gap:12px;
+  align-items:center;
+  margin:8px 0;
+  font-size:15px;
+}
+.fila b{text-align:right}
+.barra{
+  height:14px;
+  border-radius:99px;
+  background:linear-gradient(90deg, var(--acento), var(--cel));
+}
+
+svg{
+  display:block;
+  width:100%;
+  max-width:520px;
+  margin:0 auto 14px;
+  background:var(--blanco);
+  border:1.5px solid rgba(42,27,92,.25);
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(42,27,92,.05);
+}
+
+/* Reto y Pista */
+.reto{
+  border:2px dashed var(--tinta);
+  border-radius:16px;
+  padding:16px 18px;
+  margin-top:16px;
+  background:#fffdf2;
+}
+.estado{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+  padding:5px 14px;
+  border-radius:99px;
+  font-size:14px;
+  font-weight:700;
+  background:var(--marca);
+  color:var(--tinta);
+  border:1.5px solid var(--tinta);
+}
+.estado.ok{
+  background:var(--ok);
+  color:var(--blanco);
+  border-color:var(--ok);
+}
+
+.pista{
+  background:#fff8d6;
+  border:1.5px solid #f0d160;
+  border-left:6px solid var(--marca);
+  padding:12px 16px;
+  border-radius:12px;
+  margin:14px 0 0;
+  font-size:15.5px;
+}
+
+/* Botones y acciones */
+.acc{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1.5px solid var(--linea);
+  flex-wrap:wrap;
+}
+button,.acc a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font:700 14.5px "Atkinson Hyperlegible",sans-serif;
+  padding:9px 18px;
+  border:2px solid var(--tinta);
+  border-radius:99px;
+  background:var(--blanco);
+  color:var(--tinta);
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+button:hover,.acc a:hover,button:focus-visible,.acc a:focus-visible{
+  background:var(--marca);
+  transform:translateY(-2px);
+  box-shadow:2px 3px 0 var(--tinta);
+  outline:none;
+}
+button:active,.acc a:active{
+  transform:translateY(0);
+  box-shadow:none;
+}
+.acc a.btn-sig{
+  margin-left:auto;
+  background:var(--tinta);
+  color:var(--blanco);
+}
+.acc a.btn-sig:hover,.acc a.btn-sig:focus-visible{
+  background:var(--acento);
+  color:var(--blanco);
+  border-color:var(--tinta);
+}
+#borr{
+  border-color:rgba(42,27,92,.35);
+  color:var(--suave);
+  background:transparent;
+}
+#borr:hover{
+  background:#fff3b0;
+  color:var(--tinta);
+  border-color:var(--tinta);
+}
+
+/* Otros componentes */
+[hidden]{display:none!important}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translateX(-50%);
+  background:var(--tinta);
+  color:var(--blanco);
+  padding:11px 22px;
+  border-radius:99px;
+  border:2px solid var(--marca);
+  box-shadow:0 10px 24px rgba(42,27,92,.25);
+  z-index:30;
+  font-weight:700;
+  animation:fadeUp .2s ease-out;
+}
+.banner{
+  background:#fff3b0;
+  border-bottom:3px solid #ffb800;
+  padding:10px 20px;
+  font-weight:700;
+  text-align:center;
+}
+.err{color:#b00020;font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 12px;border-bottom:1px solid var(--linea)}
+tr:hover td{background:var(--papel)}
+
+footer{
+  text-align:center;
+  color:var(--suave);
+  font-size:14px;
+  font-weight:700;
+  padding:24px 20px;
+  border-top:1.5px solid var(--linea);
+  background:rgba(245,249,255,.75);
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:620px){
+  .hero,.cap,.lab{padding:20px 18px}
+  .ctrl{grid-template-columns:1fr auto}
+  .ctrl label{grid-column:1/-1}
+  .fila{grid-template-columns:80px 1fr 90px;font-size:14px}
+  .acc a.btn-sig{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .barra{transition:width .25s ease}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a href="#/" id="marca"></a>
+    <span id="libro"></span>
+  </div>
+</header>
+<div id="banner" class="banner" role="alert" hidden></div>
+<main id="app"></main>
+<footer id="pie"></footer>
+<script>
+/* ===== Configuración: cambia aquí el nombre y el libro ===== */
+const CFG={nombre:"SISTEMATH",libro:"Matemáticas para Ingeniería de Sistemas"};
+
+const CAPS=[
+{n:1,t:"Fundamentos matemáticos",d:"Lógica, conjuntos, relaciones y complejidad de algoritmos."},
+{n:2,t:"Matemática discreta",d:"Conteo, aritmética modular y grafos."},
+{n:3,t:"Álgebra",d:"Sistemas de ecuaciones, matrices y determinantes."},
+{n:4,t:"Cálculo",d:"Límites, derivadas, optimización e integrales."},
+{n:5,t:"Probabilidad y estadística",d:"Bayes, distribuciones y análisis de datos."}];
+
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const f2=x=>Number.isFinite(x)?(Math.round(x*1000)/1000).toLocaleString("es"):"—";
+
+/* Cada laboratorio: entradas, cálculo en vivo y un reto verificable */
+const LABS=[
+{id:"crecimiento",cap:1,t:"¿Cuándo se vuelve inviable un algoritmo?",
+ txt:"Compara cuántas operaciones necesita cada orden de crecimiento al aumentar el tamaño de entrada n.",
+ inp:[{k:"n",l:"Tamaño de entrada n",min:1,max:30,v:5,s:1}],
+ reto:"Halla el menor n para el que 2ⁿ supera el millón de operaciones.",
+ run:({n})=>{const r=[["n log₂ n",n*Math.log2(n)],["n²",n*n],["2ⁿ",2**n]];
+  const m=Math.log10(2**30);
+  return{html:r.map(([a,b])=>`<div class="fila"><span>${a}</span><div class="barra" style="width:${Math.max(1,Math.log10(b+1)/m*100)}%"></div><b>${f2(b)}</b></div>`).join(""),ok:n===20}}},
+
+{id:"contador",cap:2,t:"Contador modular y su ciclo",
+ txt:"Un contador suma un paso fijo y vuelve a empezar al llegar al módulo. Observa cuándo repite su estado.",
+ inp:[{k:"a",l:"Estado inicial",min:0,max:15,v:3,s:1},{k:"s",l:"Paso",min:0,max:20,v:5,s:1},{k:"m",l:"Módulo",min:2,max:24,v:12,s:1}],
+ reto:"Con módulo 16, elige un paso que haga un ciclo de exactamente 4 estados.",
+ run:({a,s,m})=>{let x=a%m,h="";for(let i=0;i<14;i++){h+=`<span class="chip">${x}</span>`;x=(x+s)%m}
+  const c=m/gcd(s%m,m);
+  return{html:`${h}<p>Longitud del ciclo: <b>${c}</b> (módulo ÷ mcd(paso, módulo)).</p>`,ok:m===16&&c===4}}},
+
+{id:"sistema",cap:3,t:"Repartir recursos con dos ecuaciones",
+ txt:"Dos servicios consumen CPU y memoria. Resuelve a·x + b·y = e y c·x + d·y = f con la regla de Cramer.",
+ inp:[{k:"a",l:"a",min:-5,max:5,v:2,s:1},{k:"b",l:"b",min:-5,max:5,v:1,s:1},{k:"c",l:"c",min:-5,max:5,v:1,s:1},{k:"d",l:"d",min:-5,max:5,v:3,s:1},{k:"e",l:"e",min:-20,max:20,v:7,s:1},{k:"f",l:"f",min:-20,max:20,v:10,s:1}],
+ reto:"Ajusta los seis valores para que la solución sea exactamente x = 3 e y = 2.",
+ run:({a,b,c,d,e,f})=>{const D=a*d-b*c;
+  if(!D)return{html:`<p>det = 0: no hay solución única (las rectas son paralelas o coinciden).</p>`,ok:false};
+  const x=(e*d-b*f)/D,y=(a*f-e*c)/D;
+  return{html:`<p>det = ${D}</p><p>x = (${e}·${d} − ${b}·${f}) / ${D} = <b>${f2(x)}</b></p><p>y = (${a}·${f} − ${e}·${c}) / ${D} = <b>${f2(y)}</b></p>`,ok:Math.abs(x-3)<1e-9&&Math.abs(y-2)<1e-9}}},
+
+{id:"gradiente",cap:4,t:"Descenso del gradiente sobre un costo",
+ txt:"El costo es C(x) = (x − 3)² + 2. Cada paso usa la derivada C′(x) = 2(x − 3) para acercarse al mínimo.",
+ inp:[{k:"x0",l:"Punto inicial",min:-1,max:7,v:0,s:.5},{k:"lr",l:"Tasa de aprendizaje",min:.05,max:1.1,v:.1,s:.05}],
+ reto:"Elige una tasa que deje x a menos de 0,01 del mínimo tras 10 pasos.",
+ run:({x0,lr})=>{const P=[x0];for(let i=0;i<10;i++)P.push(P[i]-lr*2*(P[i]-3));
+  const X=x=>(x+1)/8*300,Y=y=>150-Math.min(y,20)/20*140,fc=x=>(x-3)**2+2;
+  let cv="";for(let x=-1;x<=7;x+=.2)cv+=`${X(x)},${Y(fc(x))} `;
+  const pts=P.map(p=>`<circle cx="${X(Math.max(-1,Math.min(7,p)))}" cy="${Y(fc(p))}" r="4" fill="#7c3aed"/>`).join("");
+  const fin=P[10];
+  return{html:`<svg viewBox="0 0 300 160"><polyline points="${cv}" fill="none" stroke="#2a1b5c" stroke-width="2"/>${pts}</svg><p>Tras 10 pasos: x = <b>${f2(fin)}</b>, C(x) = <b>${f2(fc(fin))}</b></p>`,ok:Math.abs(fin-3)<.01}}},
+
+{id:"bayes",cap:5,t:"Alarma de seguridad y teorema de Bayes",
+ txt:"Un detector marca intentos de intrusión. ¿Qué tan probable es que una alerta sea un ataque real?",
+ inp:[{k:"p",l:"Ataques reales (%)",min:1,max:30,v:1,s:1},{k:"se",l:"Detecta ataques (%)",min:50,max:100,v:95,s:1},{k:"fp",l:"Falsas alarmas (%)",min:0,max:20,v:5,s:1}],
+ reto:"Con 1 % de ataques reales, baja las falsas alarmas hasta que una alerta sea real al menos la mitad de las veces.",
+ run:({p,se,fp})=>{const A=p/100,S=se/100,F=fp/100,post=S*A/(S*A+F*(1-A));
+  return{html:`<p>P(ataque | alerta) = ${S}·${A} / (${S}·${A} + ${F}·${f2(1-A)}) = <b>${f2(post*100)} %</b></p><p>De cada 1 000 alertas, unas <b>${Math.round(post*1000)}</b> son ataques reales.</p>`,ok:p===1&&post>=.5}}},
+
+{id:"verdad",cap:1,t:"Tabla de verdad de un permiso",
+ txt:"Un acceso se concede solo si «tiene rol» (p) implica «sesión activa» (q). Observa cuándo falla la implicación y cómo se comporta De Morgan.",
+ inp:[{k:"p",l:"p: tiene rol (0 o 1)",min:0,max:1,v:1,s:1},{k:"q",l:"q: sesión activa (0 o 1)",min:0,max:1,v:1,s:1}],
+ reto:"Encuentra la combinación en que p → q es falsa.",
+ run:({p,q})=>{const B=x=>x?"V":"F",imp=!p||q;
+  return{html:`<p>¬(p ∧ q) = <b>${B(!(p&&q))}</b> &nbsp; ¬p ∨ ¬q = <b>${B(!p||!q)}</b> (siempre iguales)</p><p>p → q = <b>${B(imp)}</b></p>`,ok:!imp}}},
+
+{id:"venn",cap:1,t:"Servidores en dos grupos",
+ txt:"Dos conjuntos de servidores se superponen. Usa |A ∪ B| = |A| + |B| − |A ∩ B|.",
+ inp:[{k:"A",l:"|A|",min:10,max:60,v:40,s:1},{k:"B",l:"|B|",min:10,max:60,v:35,s:1},{k:"I",l:"|A ∩ B|",min:0,max:60,v:5,s:1}],
+ reto:"Con |A| = 40 y |B| = 35, ajusta la intersección para que la unión sea de 60 servidores.",
+ run:({A,B,I})=>{I=Math.min(I,A,B);const U=A+B-I;
+  return{html:`<p>Solo A: <b>${A-I}</b> · Ambos: <b>${I}</b> · Solo B: <b>${B-I}</b></p><p>|A ∪ B| = ${A} + ${B} − ${I} = <b>${U}</b></p>`,ok:A===40&&B===35&&U===60}}},
+
+{id:"claves",cap:2,t:"Cuántas contraseñas existen",
+ txt:"Con c símbolos posibles y longitud L hay c<sup>L</sup> claves. El principio multiplicativo muestra por qué crece tan rápido.",
+ inp:[{k:"c",l:"Símbolos posibles c",min:2,max:62,v:10,s:1},{k:"L",l:"Longitud L",min:1,max:8,v:4,s:1}],
+ reto:"Con L = 4, halla el menor c que supera el millón de claves.",
+ run:({c,L})=>({html:`<p>${c}<sup>${L}</sup> = <b>${f2(c**L)}</b> claves posibles</p>`,ok:L===4&&c**4>1e6&&(c-1)**4<=1e6})},
+
+{id:"transformacion",cap:3,t:"Una matriz que deforma el plano",
+ txt:"La matriz [a b; c d] transforma el cuadrado unitario. El determinante es el factor del área.",
+ inp:[{k:"a",l:"a",min:-3,max:3,v:1,s:.5},{k:"b",l:"b",min:-3,max:3,v:0,s:.5},{k:"c",l:"c",min:-3,max:3,v:0,s:.5},{k:"d",l:"d",min:-3,max:3,v:1,s:.5}],
+ reto:"Logra determinante 6 con una matriz que no sea diagonal.",
+ run:({a,b,c,d})=>{const T=(x,y)=>`${100+(a*x+b*y)*22},${100-(c*x+d*y)*22}`,D=a*d-b*c;
+  return{html:`<svg viewBox="0 0 200 200"><polygon points="${T(0,0)} ${T(1,0)} ${T(1,1)} ${T(0,1)}" fill="#9fd8ff" fill-opacity=".6" stroke="#7c3aed" stroke-width="2"/><line x1="0" y1="100" x2="200" y2="100" stroke="#2a1b5c"/><line x1="100" y1="0" x2="100" y2="200" stroke="#2a1b5c"/></svg><p>det = ${a}·${d} − ${b}·${c} = <b>${f2(D)}</b>${D===0?" (aplasta el plano: no tiene inversa)":""}</p>`,ok:D===6&&(b!==0||c!==0)}}},
+
+{id:"secante",cap:4,t:"De la pendiente media a la derivada",
+ txt:"Para C(x) = x² en x = 3, la pendiente entre 3 y 3 + h se acerca a la derivada cuando h tiende a 0.",
+ inp:[{k:"h",l:"Paso h",min:-1,max:1,v:1,s:.01}],
+ reto:"Acércate con h ≠ 0 hasta que la pendiente quede a menos de 0,05 de la derivada.",
+ run:({h})=>{if(!h)return{html:"<p>h = 0 divide entre cero: usa un valor muy pequeño.</p>",ok:false};
+  const m=((3+h)**2-9)/h;return{html:`<p>(C(3+h) − C(3)) / h = <b>${f2(m)}</b></p><p>Derivada exacta: C′(3) = 6</p>`,ok:Math.abs(m-6)<.05}}},
+
+{id:"riemann",cap:4,t:"Acumular solicitudes con rectángulos",
+ txt:"La tasa de peticiones es r(t) = 2t por minuto durante 5 minutos. Aproxima el total con n rectángulos y compáralo con la integral (25).",
+ inp:[{k:"n",l:"Rectángulos n",min:1,max:100,v:5,s:1}],
+ reto:"Usa los rectángulos suficientes para que el error sea menor que 0,5.",
+ run:({n})=>{const dx=5/n;let S=0;for(let i=0;i<n;i++)S+=2*(i*dx)*dx;
+  return{html:`<p>Suma de Riemann: <b>${f2(S)}</b> · Integral exacta: 25 · Error: <b>${f2(25-S)}</b></p>`,ok:25-S<.5}}},
+
+{id:"poisson",cap:5,t:"Dimensionar un servidor con Poisson",
+ txt:"Llegan en promedio λ peticiones por segundo. Calcula la probabilidad de que lleguen más de k, es decir, de saturar el servidor.",
+ inp:[{k:"l",l:"Promedio λ",min:1,max:20,v:8,s:1},{k:"k",l:"Capacidad k",min:1,max:35,v:8,s:1}],
+ reto:"Con λ = 8, elige la capacidad mínima para que P(X > k) sea menor que 5 %.",
+ run:({l,k})=>{const P=m=>{let t=Math.exp(-l),s=t;for(let i=1;i<=m;i++){t*=l/i;s+=t}return 1-s},p=P(k);
+  return{html:`<p>P(X > ${k}) = <b>${f2(p*100)} %</b></p>`,ok:l===8&&p<.05&&P(k-1)>=.05}}},
+
+{id:"atipico",cap:5,t:"Un dato atípico en las latencias",
+ txt:"Siete latencias normales (42 a 53 ms) y una más que puedes mover. Compara cómo reaccionan la media y la mediana.",
+ inp:[{k:"x",l:"Latencia extra (ms)",min:40,max:500,v:50,s:5}],
+ reto:"Mueve el valor extra hasta que la media supere el doble de la mediana.",
+ run:({x})=>{const d=[42,45,47,48,50,51,53,x].sort((a,b)=>a-b),me=d.reduce((a,b)=>a+b)/8,md=(d[3]+d[4])/2;
+  return{html:`<p>Media: <b>${f2(me)} ms</b> · Mediana: <b>${f2(md)} ms</b></p><p>La mediana casi no se mueve: resiste a los atípicos.</p>`,ok:me>2*md}}},
+
+{id:"dijkstra",cap:2,t:"Ruta más barata en una red de servidores",
+ txt:"Dijkstra fija en cada paso el nodo con menor costo conocido. Avanza paso a paso desde A y observa cómo se actualizan las distancias.",
+ inp:[{k:"p",l:"Paso del algoritmo",min:0,max:6,v:0,s:1},{k:"r",l:"Tu respuesta: costo mínimo A→F (ms)",min:0,max:30,v:0,s:1}],
+ reto:"Completa el algoritmo (paso 6) e indica el costo mínimo de A a F.",
+ run:({p,r})=>{
+  const N="ABCDEF",P=[[30,60],[110,20],[110,100],[200,20],[200,100],[280,60]],E=[[0,1,4],[0,2,2],[1,2,1],[1,3,5],[2,4,8],[3,4,3],[3,5,6],[4,5,3]];
+  const d=Array(6).fill(Infinity),pr=Array(6).fill(-1),s=[];d[0]=0;let cur=-1;
+  for(let k=0;k<p;k++){let u=-1;d.forEach((x,i)=>{if(!s.includes(i)&&x<Infinity&&(u<0||x<d[u]))u=i});if(u<0)break;s.push(u);cur=u;
+   E.forEach(([a,b,w])=>[[a,b],[b,a]].forEach(([x,y])=>{if(x===u&&d[u]+w<d[y]){d[y]=d[u]+w;pr[y]=u}}))}
+  const path=new Set();if(p===6){let v=5;while(pr[v]>=0){path.add(pr[v]+"-"+v);path.add(v+"-"+pr[v]);v=pr[v]}}
+  const ed=E.map(([a,b,w])=>{const on=path.has(a+"-"+b);return`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${on?"#ffb800":"#8fd3ff"}" stroke-width="${on?5:3}"/><text x="${(P[a][0]+P[b][0])/2}" y="${(P[a][1]+P[b][1])/2-5}" font-size="11" text-anchor="middle" fill="#2a1b5c" font-weight="700">${w}</text>`}).join("");
+  const nd=P.map(([x,y],i)=>{const f=s.includes(i);return`<circle cx="${x}" cy="${y}" r="16" fill="${i===cur?"#ffd84d":f?"#7c3aed":"#fff"}" stroke="#2a1b5c" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-weight="800" fill="${f&&i!==cur?"#fff":"#2a1b5c"}">${N[i]}</text><text x="${x}" y="${y+31}" text-anchor="middle" font-size="11" fill="#5b5a86">${d[i]<Infinity?d[i]:"∞"}</text>`}).join("");
+  return{html:`<svg viewBox="0 0 310 130">${ed}${nd}</svg><p>Nodos fijados: <b>${s.map(i=>N[i]).join(" → ")||"ninguno"}</b>. Amarillo: nodo actual. El número bajo cada nodo es su mejor costo conocido; al final, la ruta óptima se marca en amarillo.</p>`,ok:p===6&&r===d[5]}}},
+
+{id:"regresion",cap:5,t:"Recta de regresión: peticiones y fallos",
+ txt:"Cada punto es una hora de operación: peticiones (cientos) y fallos registrados. Mueve la recta para reducir la suma de errores al cuadrado (los segmentos amarillos).",
+ inp:[{k:"m",l:"Pendiente m",min:-1,max:3,v:0,s:.05},{k:"b",l:"Intercepto b",min:-5,max:15,v:5,s:.5}],
+ reto:"Ajusta la recta hasta que su error sea, como máximo, 10 % mayor que el de la mejor recta posible.",
+ run:({m,b})=>{
+  const X=[1,2,3,4,5,6,7,8],Y=[3,5,4,8,9,9,12,14],my=Y.reduce((a,c)=>a+c)/8,mx=4.5;
+  const bm=X.reduce((a,x,i)=>a+(x-mx)*(Y[i]-my),0)/X.reduce((a,x)=>a+(x-mx)**2,0),bb=my-bm*mx;
+  const sse=(m,b)=>X.reduce((a,x,i)=>a+(Y[i]-(m*x+b))**2,0),S=sse(m,b),B=sse(bm,bb);
+  const px=x=>20+x*32,py=y=>180-y*10.5;
+  const res=X.map((x,i)=>`<line x1="${px(x)}" y1="${py(Y[i])}" x2="${px(x)}" y2="${py(m*x+b)}" stroke="#ffb800" stroke-width="3"/>`).join("");
+  const dots=X.map((x,i)=>`<circle cx="${px(x)}" cy="${py(Y[i])}" r="4.5" fill="#7c3aed"/>`).join("");
+  return{html:`<svg viewBox="0 0 300 190">${res}<line x1="${px(0)}" y1="${py(b)}" x2="${px(9)}" y2="${py(9*m+b)}" stroke="#2a1b5c" stroke-width="2.5"/>${dots}</svg><p>Tu error (SSE): <b>${f2(S)}</b> · Error mínimo posible: <b>${f2(B)}</b></p><p>Predicción para 9 cientos de peticiones: <b>${f2(9*m+b)}</b> fallos</p>`,ok:S<=B*1.1}}}
+];
+
+const cierre=(cap,qs)=>({id:"cierre"+cap,cap,t:"Ejercicio de cierre",
+ txt:"Resuelve los tres problemas con lápiz y papel y escribe cada respuesta. Verás al instante cuáles están bien.",
+ inp:qs.map((q,i)=>({k:"q"+i,l:(i+1)+". "+q[0],n:1,min:-100000,max:100000,v:"",s:"any"})),
+ reto:"Responde correctamente los tres problemas.",
+ run:v=>{const r=qs.map((q,i)=>{const x=v["q"+i];return x===""||isNaN(x)?null:Math.abs(x-q[1])<=(q[2]||1e-6)});
+  return{html:r.map((c,i)=>`<p>Problema ${i+1}: <b>${c===null?"sin responder: escribe un número":c?"✓ correcto":"revisa tu cálculo"}</b></p>`).join(""),ok:r.every(c=>c===true)}}});
+
+LABS.push(
+cierre(1,[["Hay 50 servidores en A, 30 en B y 12 en ambos. ¿Cuántos hay en A ∪ B?",68],["¿Cuántas filas tiene la tabla de verdad de una expresión con 4 variables?",16],["Un algoritmo O(n²) tarda 4 s con n = 1000. ¿Cuántos segundos tardará con n = 3000?",36]]),
+cierre(2,[["¿Cuántas claves de 3 dígitos distintos se forman con los dígitos 0 al 9?",720],["Un contador parte de 2 y suma 7 módulo 10. ¿Cuál es su estado tras 3 saltos?",3],["¿Cuántas aristas tiene un grafo completo de 6 nodos?",15]]),
+cierre(3,[["Calcula det [[3, 2], [1, 4]].",10],["En 2x + y = 7 y x − y = 2, ¿cuánto vale x?",3],["En ese mismo sistema, ¿cuánto vale y?",1]]),
+cierre(4,[["Si f(x) = x³ − 3x, calcula f′(2).",9],["¿Cuál es el valor mínimo de C(x) = x² − 6x + 11?",2],["Calcula la integral de 2x entre 0 y 3.",9]]),
+cierre(5,[["Si A y B son independientes, P(A) = 0,3 y P(B) = 0,5, ¿cuánto vale P(A ∩ B)?",.15,.001],["Calcula la media de 4, 8, 6, 10 y 2.",6],["Con λ = 2 en una Poisson, ¿cuánto vale P(X = 0)? Redondea a 3 decimales.",.135,.002]]));
+LABS.sort((a,b)=>a.cap-b.cap);
+
+const PISTAS={crecimiento:"Prueba n entre 15 y 25: 2ⁿ se duplica cada vez que n sube en 1.",
+contador:"El ciclo mide módulo ÷ mcd(paso, módulo). Busca un paso con mcd 4 respecto a 16.",
+sistema:"Parte de x = 3, y = 2 y calcula e = a·3 + b·2 y f = c·3 + d·2.",
+gradiente:"Con tasa 0,5 el punto cae directo al mínimo; las tasas cercanas también convergen rápido.",
+bayes:"Baja las falsas alarmas: el denominador pierde peso y la probabilidad sube.",
+verdad:"p → q solo es falsa cuando p es verdadera y q es falsa.",
+venn:"|A ∪ B| = 75 − |A ∩ B|; necesitas que valga 60.",
+claves:"30⁴ = 810 000, así que prueba valores cercanos a 32.",
+transformacion:"Mantén a·d mayor que 6 y resta b·c hasta llegar exactamente a 6.",
+secante:"Acércate a 0 por ambos lados, con h = 0,02 o h = −0,02.",
+riemann:"El error es 25/n, así que necesitas n mayor que 50.",
+dijkstra:"Llega hasta el paso 6 y lee el número bajo el nodo F.",
+regresion:"La recta ideal sube cerca de 1,5 fallos por cada cien peticiones.",
+poisson:"Calcula P(X > k) para k = 12 y k = 13, y compáralos con 5 %.",
+atipico:"Necesitas un valor extra por encima de 440 ms."};
+
+/* Si algún día renombras un laboratorio, registra aquí el nombre viejo para que los QR impresos sigan funcionando: {"3/nombre-viejo":"nombre-nuevo"} */
+const ALIAS={};
+const $=s=>document.querySelector(s);
+function reportar(e){console.error(e);const b=$("#banner");b.hidden=false;b.textContent="Ocurrió un error inesperado: "+((e&&e.message)||e)+". Recarga la página si algo no responde."}
+function aviso(m){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+ t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2600)}
+addEventListener("error",e=>reportar(e.error||e.message));addEventListener("unhandledrejection",e=>reportar(e.reason));
+
+function diagnostico(){let bad=0;
+ const rows=LABS.map(l=>{let est="OK",det="";try{const v={};l.inp.forEach(i=>v[i.k]=i.v);const r=l.run(v);if(!r||typeof r.html!=="string")throw Error("sin salida");
+  l.inp.forEach(i=>{if(i.n)return;[i.min,i.max].forEach(x=>{const q=l.run({...v,[i.k]:x});if(/NaN|undefined|Infinity/.test(q.html))throw Error("valor inválido con "+i.k+" = "+x)})})}
+  catch(e){est="ERROR";det=e.message;bad++}
+  return`<tr><td>${l.cap}</td><td>${l.id}</td><td class="${est==="OK"?"hecho":"err"}">${est}</td><td>${det}</td></tr>`}).join("");
+ $("#app").innerHTML=`<p class="nav"><a href="#/">Inicio</a></p><section class="cap"><h2>Diagnóstico</h2><p>${bad?bad+" laboratorio(s) con errores.":"Los "+LABS.length+" laboratorios responden bien, incluso con los valores extremos de cada control."}</p><div style="overflow-x:auto"><table>${rows}</table></div></section>`}
+
+const hecho=id=>{try{return localStorage.getItem("sistemath:"+id)==="1"}catch(e){return false}};
+const marcar=id=>{try{localStorage.setItem("sistemath:"+id,"1")}catch(e){}};
+
+function inicio(){
+ const totalHechos=LABS.filter(l=>hecho(l.id)).length;
+ const pct=Math.round(totalHechos/LABS.length*100);
+ $("#app").innerHTML=`
+  <section class="hero">
+    <span class="eyebrow">Laboratorios interactivos</span>
+    <h1>Practica lo que <mark>leíste</mark> en el libro</h1>
+    <p>Cada tema del libro tiene un laboratorio con su propio reto. Escanea el QR de la página o entra desde aquí.</p>
+    <div class="prog-box">
+      <div class="prog-head">
+        <span><strong>${totalHechos}</strong> de ${LABS.length} retos resueltos</span>
+        <span class="prog-pct">${pct}%</span>
+      </div>
+      <div class="prog"><div style="width:${pct}%"></div></div>
+    </div>
+    <div class="toolbar">
+      <input id="bus" type="search" placeholder="Buscar un laboratorio..." aria-label="Buscar un laboratorio">
+      <button id="borr" type="button">Borrar progreso</button>
+    </div>
+  </section>`+
+ CAPS.map(c=>{
+  const ls=LABS.filter(l=>l.cap===c.n);
+  const done=ls.filter(l=>hecho(l.id)).length;
+  return`<section class="cap" data-c="${c.n%3}">
+    <div class="cap-top">
+      <span class="cap-badge">Capítulo ${c.n}</span>
+      <span class="cap-stat">${done} / ${ls.length} resueltos</span>
+    </div>
+    <h2>${c.t}</h2>
+    <p>${c.d}</p>
+    <div class="lista">`+
+    (ls.length?ls.map(l=>`<a href="#/cap${c.n}/${l.id}"><span>${l.t}</span>${hecho(l.id)?'<span class="hecho">✓ Resuelto</span>':'<span class="flecha" aria-hidden="true">→</span>'}</a>`).join(""):`<a class="pend">Próximamente</a>`)+
+    `</div></section>`}).join("");
+
+ $("#bus").oninput=e=>{
+  const q=e.target.value.toLowerCase();
+  document.querySelectorAll(".lista a").forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));
+ };
+ $("#borr").onclick=()=>{if(confirm("¿Borrar todo tu progreso en este dispositivo?")){try{LABS.forEach(l=>localStorage.removeItem("sistemath:"+l.id))}catch(e){}inicio()}};
+}
+
+function lab(l){
+ const v={};l.inp.forEach(i=>v[i.k]=i.v);const sg=LABS[LABS.indexOf(l)+1];
+ $("#app").innerHTML=`<p class="nav"><a href="#/">Inicio</a> › <a href="#/cap${l.cap}">Capítulo ${l.cap}: ${CAPS[l.cap-1].t}</a></p><article class="lab"><h1>${l.t}</h1><p>${l.txt}</p>`+
+ l.inp.map(i=>`<div class="ctrl"><label for="${i.k}">${i.l}</label><input id="${i.k}" type="${i.n?"number":"range"}" min="${i.min}" max="${i.max}" step="${i.s}" value="${i.v}"><output id="o${i.k}">${i.v}</output></div>`).join("")+
+ `<div class="salida" id="sal" aria-live="polite"></div><div class="reto"><b>Reto.</b> ${l.reto}<br><span class="estado" id="est"></span></div><p id="pista" class="pista" hidden></p><div class="acc"><button id="rst" type="button">Reiniciar</button><button id="alea" type="button">Valores al azar</button>${l.inp[0].n?"":`<button id="play" type="button">Reproducir</button>`}<button id="pis" type="button">Pista</button><button id="cop" type="button">Copiar enlace</button>${sg?`<a class="btn-sig" href="#/cap${sg.cap}/${sg.id}">Siguiente laboratorio →</a>`:""}</div></article>`;
+ const pinta=()=>{let r;try{r=l.run(v)}catch(err){reportar(err);$("#sal").innerHTML='<p class="err">No se pudo calcular con estos valores. Pulsa Reiniciar.</p>';return}$("#sal").innerHTML=r.html;
+  if(r.ok){if(!hecho(l.id))aviso("¡Reto cumplido! Sumaste un reto resuelto");marcar(l.id)}const e=$("#est");const h=hecho(l.id);
+  e.className="estado"+(h?" ok":"");e.textContent=r.ok?"✓ ¡Reto cumplido!":(h?"✓ Reto resuelto antes":"Aún no cumple el reto")};
+ l.inp.forEach(i=>$("#"+i.k).addEventListener("input",e=>{v[i.k]=parseFloat(e.target.value);$("#o"+i.k).textContent=e.target.value;pinta()}));
+ $("#rst").onclick=()=>{l.inp.forEach(i=>{v[i.k]=i.v;$("#"+i.k).value=i.v;$("#o"+i.k).textContent=i.v});pinta()};
+
+ const poner=(k,x)=>{v[k]=x;$("#"+k).value=x;$("#o"+k).textContent=x};
+ $("#alea").onclick=()=>{l.inp.forEach(i=>{if(i.n)return;const st=+i.s||1,n=Math.floor((i.max-i.min)/st);poner(i.k,+(+i.min+Math.floor(Math.random()*(n+1))*st).toFixed(3))});pinta()};
+ let tm=null;const pl=$("#play");
+ if(pl)pl.onclick=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent="Reproducir";return}
+  const i=l.inp[0],st=+i.s||1;let x=+i.min;pl.textContent="Pausar";poner(i.k,x);pinta();
+  tm=setInterval(()=>{x=+(x+st).toFixed(3);if(x>i.max){clearInterval(tm);tm=null;pl.textContent="Reproducir";return}poner(i.k,x);pinta()},Math.max(120,Math.min(500,4000/((i.max-i.min)/st))))};
+ $("#pis").onclick=()=>{const q=$("#pista");q.hidden=!q.hidden;q.textContent="Pista: "+(PISTAS[l.id]||"Resuelve primero con lápiz y papel y revisa el problema que aparece como incorrecto.")};
+ $("#cop").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>aviso("Enlace copiado"),()=>aviso("Copia la dirección desde la barra del navegador"))};
+ window.__stop=()=>clearInterval(tm);
+ pinta();
+}
+
+function capitulo(n){const c=CAPS.find(x=>x.n===n);if(!c)return inicio();
+ const ls=LABS.filter(l=>l.cap===n);
+ const done=ls.filter(l=>hecho(l.id)).length;
+ $("#app").innerHTML=`<p class="nav"><a href="#/">Inicio</a> › Capítulo ${n}</p><section class="cap" data-c="${n%3}"><div class="cap-top"><span class="cap-badge">Capítulo ${n}</span><span class="cap-stat">${done} / ${ls.length} resueltos</span></div><h2>${c.t}</h2><p>${c.d}</p><div class="lista">`+
+ ls.map(l=>`<a href="#/cap${n}/${l.id}"><span>${l.t}</span>${hecho(l.id)?'<span class="hecho">✓ Resuelto</span>':'<span class="flecha" aria-hidden="true">→</span>'}</a>`).join("")+`</div></section>`}
+
+function ruta(){
+ window.__stop&&window.__stop();
+ try{
+ if(location.hash==="#/diagnostico")return diagnostico();
+ const m=location.hash.match(/^#\/cap(\d)(?:\/([\w-]+))?/);
+ if(!m)inicio();
+ else if(m[2]){const id=ALIAS[m[1]+"/"+m[2]]||m[2],l=LABS.find(x=>x.cap==m[1]&&x.id===id);l?lab(l):capitulo(+m[1])}
+ else capitulo(+m[1]);
+ }catch(e){reportar(e);inicio()}
+ scrollTo(0,0);
+}
+document.title=CFG.nombre;$("#marca").textContent=CFG.nombre;$("#libro").textContent=CFG.libro;
+$("#pie").textContent=CFG.nombre+" · "+CFG.libro;
+addEventListener("hashchange",ruta);ruta();
+</script>
+</body>
+</html>
